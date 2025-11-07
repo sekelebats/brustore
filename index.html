@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brutalist Sales — Your Brand Name</title>
+  <meta name="description" content="A brutalist-style landing page for selling products. Fast, sharp, and focused on conversion." />
+  <style>
+    /* ====== BRUTALIST LANDING PAGE — Version 1 (Full) ======
+       Includes: Countdown, Comparison Table, Floating WhatsApp CTA.
+    */
+    :root{
+      --bg: #fff;
+      --fg: #111;
+      --muted: #6b7280; /* gray */
+      --accent: #0aa2ff; /* electric blue */
+      --border: #000;
+      --shadow-offset: 6px;
+      --radius: 18px;
+    }
+    *{ box-sizing: border-box }
+    html,body{ height:100% }
+    body{ margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans"; background: var(--bg); color: var(--fg) }
+    a{ color: inherit; text-decoration: none }
+    img{ max-width: 100%; height: auto; display:block }/* Utility */
+.container{ width:min(1200px, 92vw); margin-inline:auto }
+.stack-2 > *{ margin-block: 12px }
+.stack-3 > *{ margin-block: 18px }
+.stack-4 > *{ margin-block: 24px }
+.grid{ display:grid; gap:14px }
+.b{ border:3px solid var(--border) }
+.r{ border-radius: var(--radius) }
+.shadow{ box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--border) }
+.pad{ padding: 16px }
+.pad-lg{ padding: 24px }
+.badge{ display:inline-block; border:3px solid var(--border); padding:6px 10px; border-radius: 999px; font-weight:700; background:#fff }
+
+/* Header */
+header{ position:sticky; top:0; background:var(--bg); z-index:50; border-bottom:3px solid var(--border) }
+.nav{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0 }
+.brand{ display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:0.5px; text-transform:uppercase }
+.nav a{ padding:10px 12px; border:3px solid var(--border); border-radius:999px; font-weight:700 }
+.nav a:hover{ background: var(--fg); color:#fff }
+
+/* Hero */
+.hero{ display:grid; grid-template-columns:1.1fr 0.9fr; gap:18px; align-items:stretch; padding:28px 0 }
+.hero-left{ display:flex; flex-direction:column; justify-content:space-between }
+.title{ font-size: clamp(38px, 6vw, 80px); line-height: 0.96; font-weight: 900; letter-spacing:-1px }
+.subtitle{ font-size: clamp(16px, 2.5vw, 20px); color:var(--muted); max-width: 60ch }
+
+/* Buttons */
+.actions{ display:flex; gap:12px; flex-wrap:wrap }
+.btn{ display:inline-flex; align-items:center; gap:10px; padding:14px 18px; font-weight:900; border:3px solid var(--border); border-radius:999px; cursor:pointer; background:#fff }
+.btn:hover{ transform: translate(-2px, -2px); box-shadow: 4px 4px 0 0 var(--border) }
+.btn-accent{ background: var(--accent); color:#000 }
+
+/* Price + countdown */
+.price{ font-size: clamp(28px, 4vw, 42px); font-weight: 900 }
+.countdown{ font-weight:900; font-size: clamp(16px,2vw,20px); color:var(--accent) }
+
+/* Product image placeholder */
+.img-wrap{ background:#f5f5f5; border:3px solid var(--border); border-radius: var(--radius); overflow:hidden; position:relative }
+.img-wrap::after{ content:""; position:absolute; inset:0; background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.04) 0 10px, transparent 10px 20px) }
+
+/* Highlight bar */
+.highlight{ background:#fff; border:3px solid var(--border); border-radius: var(--radius); padding: 12px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px }
+
+/* Marquee */
+.marquee{ overflow:hidden; border:3px solid var(--border); border-radius: var(--radius) }
+.marquee-track{ display:flex; gap:20px; padding:10px 12px; animation: slide 18s linear infinite; font-weight:900; text-transform:uppercase }
+@keyframes slide{ to{ transform: translateX(-50%) } }
+
+/* Sections */
+section{ padding-block: 30px }
+.section-title{ font-size: 28px; font-weight:900; margin:0 0 8px }
+.section-sub{ color:var(--muted); margin:0 0 18px }
+
+/* Catalog grid */
+.products{ grid-template-columns: repeat(4, 1fr) }
+.product{ display:flex; flex-direction:column; gap:10px; padding:12px }
+.product h3{ font-size:18px; margin:0; font-weight:900 }
+.product .meta{ display:flex; align-items:center; justify-content:space-between; font-weight:900 }
+
+/* Guarantees */
+.guarantees{ grid-template-columns: repeat(3, 1fr) }
+
+/* Testimonials */
+.testi{ grid-template-columns: repeat(3, 1fr) }
+.quote{ font-weight:700; font-size:16px }
+
+/* FAQ */
+details{ border:3px solid var(--border); border-radius: var(--radius); padding: 12px 14px }
+summary{ cursor:pointer; font-weight:900 }
+
+/* Comparison Table */
+.compare{ border:3px solid var(--border) }
+.compare table{ width:100%; border-collapse: collapse }
+.compare th,.compare td{ border:3px solid var(--border); padding:12px; text-align:center }
+.compare th{ background:#f0f0f0 }
+
+/* Footer */
+footer{ border-top:3px solid var(--border); padding-block:22px; font-size:14px; color:#444 }
+
+/* Floating CTA (WhatsApp) */
+.fab{ position: fixed; right: 18px; bottom: 18px; z-index: 70; border-radius: 999px; padding: 14px 18px; line-height:1; box-shadow: var(--shadow-offset) var(--shadow-offset) 0 0 var(--border); background: var(--accent); border:3px solid var(--border); font-weight:900 }
+
+/* Responsive */
+@media (max-width: 980px){
+  .hero{ grid-template-columns:1fr }
+  .products{ grid-template-columns: repeat(2, 1fr) }
+  .guarantees{ grid-template-columns: 1fr 1fr }
+  .testi{ grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 560px){
+  .products{ grid-template-columns: 1fr }
+  .guarantees{ grid-template-columns: 1fr }
+  .testi{ grid-template-columns: 1fr }
+  .nav a{ padding:8px 10px }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="badge" aria-hidden>BRUTAL</span>
+        <span>Your Brand Name</span>
+      </div>
+      <nav style="display:flex; gap:8px; flex-wrap:wrap">
+        <a href="#produk">Products</a>
+        <a href="#compare">Comparison</a>
+        <a href="#testi">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#beli" class="btn btn-accent" style="border-radius:10px">Buy Now</a>
+      </nav>
+    </div>
+  </header>
+  <section class="container hero">
+    <div class="hero-left stack-3">
+      <div class="stack-3">
+        <span class="badge" style="background:var(--accent)">Featured Product</span>
+        <h1 class="title">No-Nonsense Sales.<br/>Truly <span style="text-decoration:underline 8px var(--accent)">Honest</span> Products, Real Results.</h1>
+        <p class="subtitle">Brutalist design: bold, high-contrast, and focused on sales. Highlight key benefits, clear pricing, big buy buttons—no drama.</p>
+      </div>
+      <div class="highlight r shadow">
+        <div class="stack-2">
+          <div class="price">Rp 199.000</div>
+          <div id="countdown" class="countdown">Promo ends in: --h --m --s</div>
+          <div style="color:var(--muted)">7-day money-back guarantee • Cash on delivery & Fast shipping</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-accent btn-buy" data-wa="6281234567890" data-product="Featured Product" href="#beli">Buy via WhatsApp</a>
+          <a class="btn" href="#produk">See Catalog</a>
+        </div>
+      </div>
+    </div>
+    <div class="img-wrap r shadow">
+      <img alt="Featured Product Image" src='data:image/svg+xml;utf8,
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+        <rect width="800" height="600" fill="%23f5f5f5"/>
+        <rect x="70" y="70" width="660" height="460" rx="24" ry="24" fill="white" stroke="black" stroke-width="8"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="54" fill="black">FEATURED PRODUCT</text>
+      </svg>' />
+    </div>
+  </section>
+  <section class="container">
+    <div class="marquee r">
+      <div class="marquee-track">
+        <span>FREE SHIPPING*</span><span>LAUNCH DISCOUNT</span><span>LIMITED STOCK</span><span>7-DAY GUARANTEE</span>
+        <span>FREE SHIPPING*</span><span>LAUNCH DISCOUNT</span><span>LIMITED STOCK</span><span>7-DAY GUARANTEE</span>
+      </div>
+    </div>
+  </section>
+  <section class="container">
+    <h2 class="section-title">Why Choose Us</h2>
+    <p class="section-sub">3 simple reasons, enough to convince you.</p>
+    <div class="grid guarantees">
+      <div class="b r pad shadow">
+        <h3 style="margin:0 0 6px">Serious Materials</h3>
+        <p style="margin:0; color:var(--muted)">Durable materials, great for daily use.</p>
+      </div>
+      <div class="b r pad shadow">
+        <h3 style="margin:0 0 6px">Fair Price</h3>
+        <p style="margin:0; color:var(--muted)">No weird markups. What you see is what you pay.</p>
+      </div>
+      <div class="b r pad shadow">
+        <h3 style="margin:0 0 6px">Fast Support</h3>
+        <p style="margin:0; color:var(--muted)">Quick chat replies. Problems solved, money back if we fail.</p>
+      </div>
+    </div>
+  </section>
+  <section id="compare" class="container">
+    <h2 class="section-title">A Clear Comparison</h2>
+    <p class="section-sub">See the difference with other products on the market.</p>
+    <div class="compare r shadow">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Our Product</th>
+            <th>Competitor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Price</td>
+            <td>Rp 199k</td>
+            <td>Rp 299k</td>
+          </tr>
+          <tr>
+            <td>Warranty</td>
+            <td>7-Day Money-Back</td>
+            <td>None</td>
+          </tr>
+          <tr>
+            <td>Support</td>
+            <td>Reply < 5 minutes</td>
+            <td>Inconsistent</td>
+          </tr>
+          <tr>
+            <td>Material</td>
+            <td>Premium</td>
+            <td>Standard</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="produk" class="container">
+    <h2 class="section-title">Catalog</h2>
+    <p class="section-sub">Choose a variant. Click "Buy" to chat directly on WhatsApp.</p>
+    <div class="grid products">
+      <article class="product b r shadow pad">
+        <div class="img-wrap">
+          <img alt="Product A" src='data:image/svg+xml;utf8,
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+            <rect width="800" height="600" fill="%23f5f5f5"/>
+            <rect x="120" y="90" width="560" height="420" rx="24" ry="24" fill="white" stroke="black" stroke-width="8"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="900" font-size="48" fill="black">PRODUCT A</text>
+          </svg>' />
+        </div>
+        <h3>Product A</h3>
+        <p style="margin:0; color:var(--muted)">Short description. 1–2 sentences are enough.</p>
+        <div class="meta">
+          <span>Rp 149.000</span>
+          <a class="btn btn-accent btn-buy" data-wa="6281234567890" data-product="Product A">Buy</a>
+        </div>
+      </article>
+      <article class="product b r shadow pad">
+        <div class="img-wrap">
+          <img alt="Product B" src='data:image/svg+xml;utf8,
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+            <rect width="800" height="600" fill="%23f5f5f5"/>
+            <rect x="120" y="90" width="560" height="420" rx="24" ry="24" fill="white" stroke="black" stroke-width="8"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="900" font-size="48" fill="black">PRODUCT B</text>
+          </svg>' />
+        </div>
+        <h3>Product B</h3>
+        <p style="margin:0; color:var(--muted)">Short description. 1–2 sentences are enough.</p>
+        <div class="meta">
+          <span>Rp 169.000</span>
+          <a class="btn btn-accent btn-buy" data-wa="6281234567890" data-product="Product B">Buy</a>
+        </div>
+      </article>
+
+      <article class="product b r shadow pad">
+        <div class="img-wrap">
+          <img alt="Product C" src='data:image/svg+xml;utf8,
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+            <rect width="800" height="600" fill="%23f5f5f5"/>
+            <rect x="120" y="90" width="560" height="420" rx="24" ry="24" fill="white" stroke="black" stroke-width="8"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="900" font-size="48" fill="black">PRODUCT C</text>
+          </svg>' />
+        </div>
+        <h3>Product C</h3>
+        <p style="margin:0; color:var(--muted)">Short description. 1–2 sentences are enough.</p>
+        <div class="meta">
+          <span>Rp 129.000</span>
+          <a class="btn btn-accent btn-buy" data-wa="6281234567890" data-product="Product C">Buy</a>
+        </div>
+      </article>
+
+      <article class="product b r shadow pad">
+        <div class="img-wrap">
+          <img alt="Product D" src='data:image/svg+xml;utf8,
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+            <rect width="800" height="600" fill="%23f5f5f5"/>
+            <rect x="120" y="90" width="560" height="420" rx="24" ry="24" fill="white" stroke="black" stroke-width="8"/>
+            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Arial" font-weight="900" font-size="48" fill="black">PRODUCT D</text>
+          </svg>' />
+        </div>
+        <h3>Product D</h3>
+        <p style="margin:0; color:var(--muted)">Short description. 1–2 sentences are enough.</p>
+        <div class="meta">
+          <span>Rp 199.000</span>
+          <a class="btn btn-accent btn-buy" data-wa="6281234567890" data-product="Product D">Buy</a>
+        </div>
+      </article>
+    </div>
+
+  </section>
+  <section id="testi" class="container">
+    <h2 class="section-title">What They Say</h2>
+    <p class="section-sub">Real reviews. No exaggeration.</p>
+    <div class="grid testi">
+      <div class="b r pad shadow">
+        <div class="quote">“Quality is better than the price. Will definitely re-order.”</div>
+        <div style="color:var(--muted); font-size:14px">— Rani, Bandung</div>
+      </div>
+      <div class="b r pad shadow">
+        <div class="quote">“Neat packaging, fast shipping. The customer service is responsive.”</div>
+        <div style="color:var(--muted); font-size:14px">— Bima, Surabaya</div>
+      </div>
+      <div class="b r pad shadow">
+        <div class="quote">“The design is clean, a great fit for daily use.”</div>
+        <div style="color:var(--muted); font-size:14px">— Ica, Jakarta</div>
+      </div>
+    </div>
+  </section>
+  <section id="faq" class="container">
+    <h2 class="section-title">FAQ</h2>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap:14px">
+      <details open>
+        <summary>Is Cash on Delivery available?</summary>
+        <p>Yes, certain areas support COD. Other areas can still use regular or instant shipping.</p>
+      </details>
+      <details>
+        <summary>What about the warranty?</summary>
+        <p>7-day money-back if the item is defective. Just provide unboxing video proof.</p>
+      </details>
+      <details>
+        <summary>Shipping estimate?</summary>
+        <p>Processing usually takes 1x24 hours. Estimated delivery is 1–3 business days depending on the city.</p>
+      </details>
+      <details>
+        <summary>Do you offer wholesale/reseller options?</summary>
+        <p>Yes. Contact us via WhatsApp for the reseller price list.</p>
+      </details>
+    </div>
+  </section>
+  <section id="beli" class="container">
+    <div class="highlight r shadow">
+      <div>
+        <div class="badge" style="background:#fff">Promo</div>
+        <h3 style="margin:8px 0 0; font-size:24px">10% discount for today's purchase</h3>
+        <p style="margin:4px 0; color:var(--muted)">Enter code <b>BRUTAL10</b> when you chat.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-accent btn-buy" data-wa="6281234567890" data-product="Featured Product">Chat Now</a>
+        <a class="btn" href="#produk">Choose a Variant</a>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="container" style="display:flex; gap:14px; justify-content:space-between; flex-wrap:wrap">
+      <div>© <span id="y"></span> Your Brand Name. All rights reserved.</div>
+      <div style="display:flex; gap:10px">
+        <a class="badge" href="#">Instagram</a>
+        <a class="badge" href="#">Tokopedia</a>
+        <a class="badge" href="#">Shopee</a>
+      </div>
+    </div>
+  </footer>
+  <button class="fab btn btn-accent btn-buy" data-wa="6281234567890" data-product="Featured Product" aria-label="Chat WhatsApp">💬 Chat WA</button>
+
+  <script>
+    // Dynamic year in the footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Countdown: set 72 hours (3 days) from load
+    const countdownEl = document.getElementById('countdown');
+    const end = new Date(Date.now() + 72 * 60 * 60 * 1000);
+    const tick = () => {
+      const diff = end - new Date();
+      if (diff <= 0) {
+        countdownEl.textContent = 'Promo has ended';
+        return;
+      }
+      const h = Math.floor(diff / 1000 / 60 / 60);
+      const m = Math.floor(diff / 1000 / 60) % 60;
+      const s = Math.floor(diff / 1000) % 60;
+      countdownEl.textContent = `Promo ends in: ${h}h ${m}m ${s}s`;
+      requestAnimationFrame(() => setTimeout(tick, 1000));
+    };
+    tick();
+
+    // WhatsApp button: get number from data-wa & product name from data-product
+    function openWA(btn) {
+      const wa = btn.getAttribute('data-wa') || '6281234567890'; // TODO: replace with your number
+      const product = btn.getAttribute('data-product') || 'Product';
+      const text = encodeURIComponent(`Hello, I'd like to order ${product}. Is it still available?`);
+      const url = `https://wa.me/${wa}?text=${text}`;
+      window.open(url, '_blank');
+    }
+    document.querySelectorAll('.btn-buy').forEach(btn => {
+      btn.addEventListener('click', e => {
+        if (btn.tagName.toLowerCase() === 'a') e.preventDefault();
+        openWA(btn);
+      });
+    });
+
+    // Keyboard focus accent
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        document.body.classList.add('kbd');
+      }
+    });
+  </script>
+</body>
+</html>
